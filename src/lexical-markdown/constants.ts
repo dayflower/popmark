@@ -1,3 +1,5 @@
+import type { MarkdownExportOptions } from "@lexical/markdown";
+
 // Lexical node `type` strings. These are persisted in serialized editor state,
 // so the string values must stay stable for backward compatibility even though
 // they happen to look like the legacy CSS class names.
@@ -36,3 +38,12 @@ export const DATA_ATTR = {
   // down.
   MOD_PRESSED: "data-mod-pressed",
 } as const;
+
+// popmark patch: options for every `$convertToMarkdownString` call. Lexical
+// 0.54 exports emphasis with `'strict-commonmark'` punctuation by default,
+// which writes a character reference after a CJK marker that ends in
+// punctuation (`**重要。**&#12391;す`). popmark targets CJK-friendly readers
+// and shows the markdown to the user, so write CJK text as typed.
+export const MARKDOWN_EXPORT_OPTIONS = {
+  punctuation: "cjk-friendly",
+} as const satisfies MarkdownExportOptions;
