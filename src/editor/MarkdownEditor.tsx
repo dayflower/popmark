@@ -12,7 +12,7 @@ import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useEditorDraftSync } from "../hooks/useEditorDraftSync";
 import { useHistory } from "../hooks/useHistory";
 import { useMenuEventListeners } from "../hooks/useMenuEventListeners";
-import { LexicalMarkdownEditor } from "../lexical-markdown";
+import { LexicalMarkdownEditor, MARKDOWN_EXPORT_OPTIONS } from "../lexical-markdown";
 import type { EditorMode } from "../types/settings";
 import { matchesSendShortcut } from "../utils/hotkey";
 import {
@@ -115,7 +115,11 @@ export function MarkdownEditor({
       return;
     }
     editorRef.current.getEditorState().read(() => {
-      const markdown = $convertToMarkdownString(POPMARK_TRANSFORMERS);
+      const markdown = $convertToMarkdownString(
+        POPMARK_TRANSFORMERS,
+        undefined,
+        MARKDOWN_EXPORT_OPTIONS,
+      );
       invoke("export_file", { content: markdown, defaultName: "note.md" });
     });
   }, [editorMode, content]);

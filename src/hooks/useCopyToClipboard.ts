@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type { LexicalEditor } from "lexical";
 import { type RefObject, useCallback } from "react";
 import { POPMARK_FEATURES, POPMARK_TRANSFORMERS } from "../editor/markdownTheme";
-import { markdownToHtml } from "../lexical-markdown";
+import { MARKDOWN_EXPORT_OPTIONS, markdownToHtml } from "../lexical-markdown";
 import type { EditorMode } from "../types/settings";
 
 interface UseCopyToClipboardOptions {
@@ -27,7 +27,11 @@ export function useCopyToClipboard({
     const markdown =
       editorMode === "plain" || !editor
         ? content
-        : editor.getEditorState().read(() => $convertToMarkdownString(POPMARK_TRANSFORMERS));
+        : editor
+            .getEditorState()
+            .read(() =>
+              $convertToMarkdownString(POPMARK_TRANSFORMERS, undefined, MARKDOWN_EXPORT_OPTIONS),
+            );
 
     // HTML for rich paste is generated from the markdown through the vendored
     // editor's headless `markdownToHtml`, whose custom nodes emit clean semantic

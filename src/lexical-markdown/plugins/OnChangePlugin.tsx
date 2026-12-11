@@ -1,7 +1,7 @@
 import { $convertToMarkdownString, type Transformer } from "@lexical/markdown";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { useEffect } from "react";
-import { UPDATE_TAGS } from "../constants";
+import { MARKDOWN_EXPORT_OPTIONS, UPDATE_TAGS } from "../constants";
 
 interface Props {
   onChange: (markdown: string) => void;
@@ -31,7 +31,7 @@ export default function OnChangePlugin({
     const emit = () => {
       timer = null;
       editor.read(() => {
-        const markdown = $convertToMarkdownString(transformers);
+        const markdown = $convertToMarkdownString(transformers, undefined, MARKDOWN_EXPORT_OPTIONS);
         if (markdown === lastEmittedRef.current) return;
         lastEmittedRef.current = markdown;
         onChange(markdown);

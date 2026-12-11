@@ -5,7 +5,7 @@ import {
 } from "@lexical/markdown";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { useEffect } from "react";
-import { UPDATE_TAGS } from "../constants";
+import { MARKDOWN_EXPORT_OPTIONS, UPDATE_TAGS } from "../constants";
 
 interface Props {
   value: string;
@@ -38,7 +38,7 @@ export default function ControlledValuePlugin({
         // pushed into / pulled out of the editor and avoids stale matches
         // (e.g. a later `value=""` being wrongly skipped) and spurious
         // re-imports on the next edit.
-        lastEmittedRef.current = $convertToMarkdownString(transformers);
+        lastEmittedRef.current = $convertToMarkdownString(transformers, undefined, MARKDOWN_EXPORT_OPTIONS);
       },
       { tag: UPDATE_TAGS.CONTROLLED },
     );
