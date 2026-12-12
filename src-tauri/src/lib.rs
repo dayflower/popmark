@@ -581,7 +581,7 @@ fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
             .into_rgba8();
         let (width, height) = image::GenericImageView::dimensions(&img);
         let icon = tauri::image::Image::new_owned(img.into_raw(), width, height);
-        builder = builder.icon(icon).icon_as_template(true);
+        builder = builder.icon_templated(icon);
     }
     #[cfg(not(target_os = "macos"))]
     if let Some(icon) = app.default_window_icon() {
